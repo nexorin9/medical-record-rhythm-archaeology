@@ -1,0 +1,66 @@
+# 病历书写节奏考古器 - 配置文件
+# 所有参数均可通过此文件或命令行参数覆盖
+
+# ========== 书写窗口检测参数 ==========
+# 间隔超过此分钟数视为新书写窗口（默认30分钟）
+session_gap_minutes: 30
+
+# 默认每个事件的平均字符数（用于速度计算）
+char_estimate: 100
+
+# ========== 夜间时段定义 ==========
+# 夜间时段开始时间（小时，0-23，默认22表示22:00）
+night_start_hour: 22
+# 夜间时段结束时间（小时，0-23，默认6表示06:00）
+night_end_hour: 6
+
+# ========== 异常检测阈值 ==========
+# z-score阈值，超过此值视为特征异常（默认3.0）
+z_score_threshold: 3.0
+
+# 夜间书写比例阈值，超过此值视为夜间书写（默认0.3，即30%）
+rush_night_ratio: 0.3
+
+# 加速比阈值，超过此值视为加速（默认1.5）
+speed_accel_threshold: 1.5
+
+# 长时间停顿阈值（秒，默认1800即30分钟）
+long_pause_seconds: 1800
+
+# 异常总分阈值，超过此值视为有异常（默认50，满分100）
+anomaly_score_threshold: 50
+
+# ========== 变点检测参数 ==========
+# PELT算法惩罚参数（越大检测的变点越少）
+change_point_penalty: 10
+
+# 变点最小窗口大小（事件数）
+change_point_min_size: 5
+
+# ========== 基线参数 ==========
+# 基线库目录
+baseline_dir: ./baselines
+
+# 构建基线的最小样本数
+baseline_min_samples: 10
+
+# ========== 可视化参数 ==========
+# 图表输出目录
+charts_dir: ./output/charts
+
+# 异常时段检测倍数阈值
+unusual_hour_threshold: 2.0
+
+# ========== 报告参数 ==========
+# 报告输出目录
+reports_dir: ./output/reports
+
+# 报告中文化（设为false可输出英文）
+chinese_report: true
+
+# ========== 日志参数 ==========
+# 日志级别：DEBUG, INFO, WARNING, ERROR
+log_level: INFO
+
+# 日志输出文件（留空则只输出到控制台）
+log_file: ""
